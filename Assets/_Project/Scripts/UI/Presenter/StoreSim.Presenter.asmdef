@@ -1,0 +1,18 @@
+{
+    "name": "StoreSim.Presenter",
+    "rootNamespace": "",
+    "references": [
+        "GUID:4d9c07a201419ff4d9657a78322275d8",
+        "GUID:15e49bc30908f8a40a9d6f1dfb5e29d1",
+        "GUID:7c88a4a7926ee5145ad2dfa06f454c67"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
