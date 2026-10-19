@@ -199,6 +199,13 @@
         "com.unity.modules.imgui": "1.0.0"
       }
     },
+    "today.comes.saintsfield": {
+      "version": "https://github.com/TylerTemp/SaintsField.git",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {},
+      "hash": "7c7558c54573de2c25e07d2f627b74ce86ecd17b"
+    },
     "com.unity.modules.ai": {
       "version": "1.0.0",
       "depth": 0,
