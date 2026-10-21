@@ -1,4 +1,3 @@
-using Core;
 using Infrastructure.Networking;
 using Shared.SL;
 using UI.Presenter.MainMenu;
@@ -14,7 +13,7 @@ namespace Root
 
         protected override void OnAfterBoot(IServiceLocator serviceLocator)
         {
-            var networkService = ProjectContext.Instance.ServiceLocator.TryGetService<ILANNetworkService>();
+            serviceLocator.TryGetService<ILANNetworkService>(out var networkService);
 
             _presenter.Initialize(networkService, _view, destroyCancellationToken);
         }

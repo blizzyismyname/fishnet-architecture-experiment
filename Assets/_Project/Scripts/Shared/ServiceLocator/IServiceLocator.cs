@@ -4,7 +4,7 @@ namespace Shared.SL
 {
     public interface IServiceLocator : IDisposable
     {
-        T TryGetService<T>() where T : class, IService;
+        bool TryGetService<T>(out T service) where T : class, IService;
         void Register<T>(T instance) where T : class, IService;
 
         /// <summary>
