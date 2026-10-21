@@ -2,9 +2,11 @@
     "name": "StoreSim.Presenter",
     "rootNamespace": "",
     "references": [
-        "GUID:4d9c07a201419ff4d9657a78322275d8",
         "GUID:15e49bc30908f8a40a9d6f1dfb5e29d1",
-        "GUID:7c88a4a7926ee5145ad2dfa06f454c67"
+        "GUID:e0c436cffc5e0ae40a1068efdf432082",
+        "GUID:1cdb81dd06efe774fa806c4cdf3de786",
+        "GUID:117425fd5cd42cb4fbda461919d1e0b4",
+        "GUID:f51ebe6a0ceec4240a699833d6309b23"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

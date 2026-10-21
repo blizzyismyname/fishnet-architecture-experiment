@@ -49,7 +49,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: FishNet.Runtime::FishNet.Managing.NetworkManager
   _logging: {fileID: 0}
-  _spawnablePrefabs: {fileID: 11400000, guid: 64569632a62d2b6439d0887860374148, type: 2}
+  _spawnablePrefabs: {fileID: 11400000, guid: f4a4a773393aa6b4dba1ee0b5643339a, type: 2}
   _refreshDefaultPrefabs: 0
   _runInBackground: 1
   _dontDestroyOnLoad: 1
