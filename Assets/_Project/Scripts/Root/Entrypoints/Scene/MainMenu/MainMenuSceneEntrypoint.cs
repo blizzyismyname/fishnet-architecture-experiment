@@ -11,7 +11,7 @@ namespace Root
         [SerializeField] private MainMenuView _view;
         [SerializeField] private MainMenuPresenter _presenter;
 
-        protected override void OnAfterBoot(IServiceLocator serviceLocator)
+        protected override void OnBoot(IServiceLocator serviceLocator)
         {
             serviceLocator.TryGetService<ILANNetworkService>(out var networkService);
 
