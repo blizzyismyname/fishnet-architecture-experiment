@@ -6,8 +6,8 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/_Project/Scenes/SampleScene.unity
-    guid: 99c9720ab356a0642a771bea13969a05
+    path: Assets/_Project/Scene/Test/PlayerMovement_Test.unity
+    guid: 5b2c72c4a8233de43a886631548bc8a4
   m_configObjects:
-    com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+    com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 03a0eca2f1296dc4ab45141b438a19f3, type: 3}
   m_UseUCBPForAssetBundles: 0

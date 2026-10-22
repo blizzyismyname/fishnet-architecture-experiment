@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a784fcf9f3041809a769014dadf7a32, type: 3}
+  m_Name: PlayerConfig
+  m_EditorClassIdentifier: StoreSim.Gameplay::Gameplay.Configs.PlayerConfig
+  <WalkVelocity>k__BackingField: 3
+  <WalkAccelerationTime>k__BackingField: 0.05
+  <WalkAccelerationMode>k__BackingField: 1
+  <CrouchVelocity>k__BackingField: 1.5
+  <CrouchAccelerationTime>k__BackingField: 0.05
+  <CrouchAccelerationMode>k__BackingField: 1
+  <SprintVelocity>k__BackingField: 6
+  <SprintAccelerationTime>k__BackingField: 0.05
+  <SprintAccelerationMode>k__BackingField: 2
+  <SprintCost>k__BackingField: 3
+  <JumpTakeoffVelocity>k__BackingField: 3
+  <JumpBufferTime>k__BackingField: 1
+  <CoyoteTime>k__BackingField: 1
+  <AirDecelerationTime>k__BackingField: 3
+  <AirAccelerationTime>k__BackingField: 3
+  <AirAccelerationMode>k__BackingField: 0
+  <GravitationalAcceleration>k__BackingField: 9.8
+  <GroundedGravitationalVelocity>k__BackingField: 2
+  <DashGravitationalAcceleration>k__BackingField: 2
+  <CeilingCheckerConfig>k__BackingField: {fileID: 0}
+  <WallCheckerConfig>k__BackingField: {fileID: 0}

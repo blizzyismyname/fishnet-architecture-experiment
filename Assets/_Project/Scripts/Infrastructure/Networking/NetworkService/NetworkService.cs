@@ -46,12 +46,12 @@ namespace Infrastructure.Networking
             _lobbyService.Dispose();
         }
 
-        private async void HandleLobbyEntered(Lobby lobby)
+        private void HandleLobbyEntered(Lobby lobby)
         {
             if (!_lobbyService.IsLobbyOwner)
             {
                 _connectionService.SetTargetSteamID(lobby.Owner.Id.Value);
-                await _connectionService.StartSteamClientAsync();
+                _connectionService.StartSteamClientAsync().Forget();
             }
         }
 

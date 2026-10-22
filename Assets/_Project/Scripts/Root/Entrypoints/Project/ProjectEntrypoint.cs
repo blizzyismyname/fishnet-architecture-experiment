@@ -1,4 +1,5 @@
 ﻿using Core;
+using Infrastructure.Networking.Pooling;
 using Shared.SL;
 using UnityEngine;
 
@@ -11,8 +12,9 @@ namespace Root
         {
             var serviceLocator = SetupServiceLocator();
             
-            SetupNetworking(serviceLocator);
+            var networkObjectPool = SetupNetworking(serviceLocator);
             SetupInput(serviceLocator);
+            SetupFactories(serviceLocator, networkObjectPool);
             
             SetupProjectContext(serviceLocator);
 
@@ -26,15 +28,22 @@ namespace Root
             return new ServiceLocatorBootstrap().Boot();
         }
 
-        private static void SetupNetworking(IServiceLocator serviceLocator)
+        private static NetworkObjectPool SetupNetworking(IServiceLocator serviceLocator)
         {
             var networkingBootstrap = new NetworkingBootstrap();
-            networkingBootstrap.Boot(serviceLocator);
+            return networkingBootstrap.Boot(serviceLocator);
+        }
+
         private static void SetupInput(IServiceLocator serviceLocator)
         {
             var inputBootstrap = new InputBootstrap();
             inputBootstrap.Boot(serviceLocator);
         }
+        
+        private static void SetupFactories(IServiceLocator serviceLocator, NetworkObjectPool networkObjectPool)
+        {
+            var factoriesBootstrap = new FactoriesBootstrap();
+            factoriesBootstrap.Boot(serviceLocator, networkObjectPool);
         }
 
         private static void SetupProjectContext(IServiceLocator serviceLocator)
