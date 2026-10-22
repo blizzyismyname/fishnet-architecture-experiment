@@ -21,7 +21,6 @@ MonoBehaviour:
   <SprintVelocity>k__BackingField: 6
   <SprintAccelerationTime>k__BackingField: 0.05
   <SprintAccelerationMode>k__BackingField: 2
-  <SprintCost>k__BackingField: 3
   <JumpTakeoffVelocity>k__BackingField: 3
   <JumpBufferTime>k__BackingField: 1
   <CoyoteTime>k__BackingField: 1
@@ -31,5 +30,4 @@ MonoBehaviour:
   <GravitationalAcceleration>k__BackingField: 9.8
   <GroundedGravitationalVelocity>k__BackingField: 2
   <DashGravitationalAcceleration>k__BackingField: 2
-  <CeilingCheckerConfig>k__BackingField: {fileID: 0}
-  <WallCheckerConfig>k__BackingField: {fileID: 0}
+  <CeilingCheckerConfig>k__BackingField: {fileID: 11400000, guid: 54fd1de5626d96646a75d90e62e0ffee, type: 2}
