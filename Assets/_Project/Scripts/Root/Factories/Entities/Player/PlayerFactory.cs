@@ -12,12 +12,14 @@ namespace Root.Factories
     {
         private readonly NetworkObject _prefab;
         private readonly PlayerConfig _config;
+        private readonly CameraConfig _cameraConfig;
         private readonly GameInput _gameInput;
 
-        public PlayerFactory(NetworkObject prefab, PlayerConfig config, GameInput gameInput)
+        public PlayerFactory(NetworkObject prefab, PlayerConfig config, CameraConfig cameraConfig, GameInput gameInput)
         {
             _prefab = prefab;
             _config = config;
+            _cameraConfig = cameraConfig;
             _gameInput = gameInput;
         }
 
@@ -26,6 +28,7 @@ namespace Root.Factories
             var instance = Object.Instantiate(_prefab);
             var player = instance.GetComponent<Player>();
             var cc = instance.GetComponent<CharacterController>();
+            var cameraController = instance.GetComponent<CameraController>();
             var input = _gameInput;
 
             var locomotion = new Locomotion(cc, instance.transform);
@@ -53,6 +56,8 @@ namespace Root.Factories
                 coyoteTime,
                 jumpBuffer
             );
+
+            cameraController.Construct(input, _cameraConfig);
 
             return instance;
         }

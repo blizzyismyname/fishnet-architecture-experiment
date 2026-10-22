@@ -1,5 +1,6 @@
 using FishNet.Object;
 using Gameplay.Configs;
+using Gameplay.Entities.Player;
 using SaintsField;
 using SaintsField.Playa;
 using UnityEngine;
@@ -31,6 +32,9 @@ namespace Root.Configs
         [field: LayoutStart("Tabs/Configs/Entities", ELayout.FoldoutBox)]
         [field: SerializeField, Required]
         public PlayerConfig PlayerConfig { get; private set; }
+
+        [field: SerializeField, Required]
+        public CameraConfig CameraConfig { get; private set; }
 
         #endregion
     }
