@@ -60,7 +60,7 @@ namespace UI.Presenter.MainMenu
             _networkService.SetPort(port);
             _view.UpdateStatus("Initializing host...");
 
-            var result = await _networkService.StartHostAsync(_destroyCancellationToken);
+            var result = await _networkService.StartHostAsync();
             HandleResult(result, "Host started");
         }
 
