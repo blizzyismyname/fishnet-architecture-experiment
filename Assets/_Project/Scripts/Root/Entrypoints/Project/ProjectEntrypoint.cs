@@ -12,6 +12,7 @@ namespace Root
             var serviceLocator = SetupServiceLocator();
             
             SetupNetworking(serviceLocator);
+            SetupInput(serviceLocator);
             
             SetupProjectContext(serviceLocator);
 
@@ -29,6 +30,11 @@ namespace Root
         {
             var networkingBootstrap = new NetworkingBootstrap();
             networkingBootstrap.Boot(serviceLocator);
+        private static void SetupInput(IServiceLocator serviceLocator)
+        {
+            var inputBootstrap = new InputBootstrap();
+            inputBootstrap.Boot(serviceLocator);
+        }
         }
 
         private static void SetupProjectContext(IServiceLocator serviceLocator)

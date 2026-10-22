@@ -1,0 +1,130 @@
+using System;
+using Shared.SL;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+namespace Infrastructure
+{
+    public class GameInput : IService, IDisposable
+    {
+        private readonly InputActions _inputActions;
+
+        public event Action OnInteract;
+        public event Action OnInteractReleased;
+        public event Action OnDrop;
+
+        public Vector2 MoveInput => _inputActions.Player.Move.ReadValue<Vector2>();
+        public Vector2 LookInput => _inputActions.Player.Look.ReadValue<Vector2>();
+        public bool Jump { get; private set; }
+        public bool Crouch { get; private set; }
+        public bool Sprint { get; private set; }
+        public bool Interact { get; private set; }
+
+        public GameInput(InputActions inputActions)
+        {
+            _inputActions = inputActions;
+
+            RegisterHandlers();
+        }
+
+        public void Enable()
+        {
+            Debug.Log("Enabling game input");
+
+            _inputActions.Player.Enable();
+        }
+
+        public void Disable()
+        {
+            Debug.Log("Disabling game input");
+
+            _inputActions.Player.Disable();
+        }
+
+        public void Dispose()
+        {
+            UnregisterHandlers();
+        }
+
+        private void RegisterHandlers()
+        {
+            _inputActions.Player.Jump.started += HandleJumpInputStarted;
+            _inputActions.Player.Jump.canceled += HandleJumpInputCanceled;
+
+            _inputActions.Player.Sprint.started += HandleSprintInputStarted;
+            _inputActions.Player.Sprint.canceled += HandleSprintInputCanceled;
+
+            _inputActions.Player.Crouch.started += HandleCrouchInputStarted;
+            _inputActions.Player.Crouch.canceled += HandleCrouchInputCanceled;
+
+            _inputActions.Player.Interact.started += HandleInteractInputStarted;
+            _inputActions.Player.Interact.canceled += HandleInteractInputCanceled;
+
+            _inputActions.Player.Drop.started += HandleDropInputStarted;
+        }
+
+        private void UnregisterHandlers()
+        {
+            _inputActions.Player.Jump.started -= HandleJumpInputStarted;
+            _inputActions.Player.Jump.canceled -= HandleJumpInputCanceled;
+
+            _inputActions.Player.Sprint.started -= HandleSprintInputStarted;
+            _inputActions.Player.Sprint.canceled -= HandleSprintInputCanceled;
+
+            _inputActions.Player.Crouch.started -= HandleCrouchInputStarted;
+            _inputActions.Player.Crouch.canceled -= HandleCrouchInputCanceled;
+
+            _inputActions.Player.Interact.started -= HandleInteractInputStarted;
+            _inputActions.Player.Interact.canceled -= HandleInteractInputCanceled;
+
+            _inputActions.Player.Drop.started -= HandleDropInputStarted;
+        }
+
+        private void HandleJumpInputStarted(InputAction.CallbackContext _)
+        {
+            Jump = true;
+        }
+
+        private void HandleJumpInputCanceled(InputAction.CallbackContext _)
+        {
+            Jump = false;
+        }
+
+        private void HandleSprintInputStarted(InputAction.CallbackContext _)
+        {
+            Sprint = true;
+        }
+
+        private void HandleSprintInputCanceled(InputAction.CallbackContext _)
+        {
+            Sprint = false;
+        }
+
+        private void HandleCrouchInputStarted(InputAction.CallbackContext _)
+        {
+            Crouch = true;
+        }
+
+        private void HandleCrouchInputCanceled(InputAction.CallbackContext _)
+        {
+            Crouch = false;
+        }
+
+        private void HandleInteractInputStarted(InputAction.CallbackContext _)
+        {
+            Interact = true;
+            OnInteract?.Invoke();
+        }
+
+        private void HandleInteractInputCanceled(InputAction.CallbackContext _)
+        {
+            Interact = false;
+            OnInteractReleased?.Invoke();
+        }
+
+        private void HandleDropInputStarted(InputAction.CallbackContext _)
+        {
+            OnDrop?.Invoke();
+        }
+    }
+}
