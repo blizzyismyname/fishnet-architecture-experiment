@@ -3,8 +3,9 @@ using System;
 using System.Threading;
 using FishNet.Connection;
 using FishNet.Managing.Server;
+using R3;
 using Shared.SL;
-using Utils;
+using Result = Utils.Result;
 
 namespace Infrastructure.Networking
 {
@@ -16,6 +17,10 @@ namespace Infrastructure.Networking
         public bool IsHost { get; }
         public bool IsClient { get; }
         public bool IsServer { get; }
+        
+        public Observable<Unit> OnHostStart { get; }
+        public Observable<Unit> OnClientStart { get; }
+        public Observable<Result> OnError { get; }
         
         UniTask<Result> StartHostAsync(CancellationToken cancellationToken = default);
 

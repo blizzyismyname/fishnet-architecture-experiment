@@ -1,10 +1,10 @@
-﻿using System;
-using System.Net;
+﻿using System.Net;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using FishNet.Connection;
 using FishNet.Managing;
 using FishNet.Managing.Server;
+using R3;
 using Steamworks;
 using Steamworks.Data;
 using Result = Utils.Result;
@@ -16,19 +16,21 @@ namespace Infrastructure.Networking
         private readonly FishNetConnectionService _connectionService;
         private readonly SteamLobbyService _lobbyService;
 
-        public event Action<Lobby> OnLobbyEntered
-        {
-            add => _lobbyService.OnLobbyEntered += value;
-            remove => _lobbyService.OnLobbyEntered -= value;
-        }
+        private readonly Subject<Unit> _onHostStart = new();
+        private readonly Subject<Unit> _onClientStart = new();
+        private readonly Subject<Result> _onError = new();
+        
+        public Observable<Unit> OnHostStart => _onHostStart;
+        public Observable<Unit> OnClientStart => _onClientStart;
+        public Observable<Result> OnError => _onError;
 
         public SteamId SteamId => _lobbyService.SteamId;
         public bool IsLobbyOwner => _lobbyService.IsLobbyOwner;
-        
+
         public bool IsHost => _connectionService.IsHost;
         public bool IsClient => _connectionService.IsClient;
         public bool IsServer => _connectionService.IsServer;
-        
+
         public ulong? LobbyId => _lobbyService.LobbyId;
 
         public NetworkService(NetworkManager networkManager)
@@ -51,28 +53,65 @@ namespace Infrastructure.Networking
             if (!_lobbyService.IsLobbyOwner)
             {
                 _connectionService.SetTargetSteamID(lobby.Owner.Id.Value);
-                _connectionService.StartSteamClientAsync().Forget();
+                StartSteamClientAsync().Forget();
             }
+        }
+
+        private async UniTask<Result> StartSteamClientAsync()
+        {
+            var result = await _connectionService.StartSteamClientAsync();
+
+            if (!result.IsSuccess)
+            {
+                _onError.OnNext(result);
+                return result;
+            }
+            
+            _onClientStart.OnNext(Unit.Default);
+            return result;
         }
 
         public async UniTask<Result> StartHostAsync(CancellationToken cancellationToken = default)
         {
-            var result = await _connectionService.StartHostAsync(cancellationToken);
+            var result = await _lobbyService.CreateLobbyAsync();
+
             if (!result.IsSuccess)
+            {
+                _onError.OnNext(result);
                 return result;
-            
-            return await _lobbyService.CreateLobbyAsync();
+            }
+
+            result = await _connectionService.StartHostAsync(cancellationToken);
+
+            if (!result.IsSuccess)
+            {
+                _onError.OnNext(result);
+                return result;
+            }
+
+            _onHostStart.OnNext(Unit.Default);
+
+            return result;
         }
 
         public async UniTask<Result> StartLANClientAsync(CancellationToken cancellationToken = default)
         {
-            return await _connectionService.StartLANClientAsync(cancellationToken);
+            var result = await _connectionService.StartLANClientAsync(cancellationToken);
+
+            if (!result.IsSuccess)
+            {
+                _onError.OnNext(result);
+                return result;
+            }
+            
+            _onClientStart.OnNext(Unit.Default);
+            return result;
         }
 
         public void Shutdown()
         {
-            _connectionService.Shutdown();
-            _lobbyService.LeaveLobby();
+            _connectionService.Dispose();
+            _lobbyService.Dispose();
         }
 
         public Result KickMember(NetworkConnection connection, KickReason kickReason)
@@ -88,11 +127,6 @@ namespace Infrastructure.Networking
         public void SetPort(ushort port)
         {
             _connectionService.SetPort(port);
-        }
-
-        public Result LeaveLobby()
-        {
-            return _lobbyService.LeaveLobby();
         }
     }
 }
