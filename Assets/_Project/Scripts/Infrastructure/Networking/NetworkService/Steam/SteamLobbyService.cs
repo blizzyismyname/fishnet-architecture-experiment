@@ -66,9 +66,6 @@ namespace Infrastructure.Networking
         {
             SteamFriends.OnGameLobbyJoinRequested += OnLobbyJoinRequestedHandler;
 
-            SteamMatchmaking.OnLobbyMemberJoined += OnLobbyMemberJoin;
-            SteamMatchmaking.OnLobbyMemberLeave += OnLobbyMemberLeave;
-
             SteamMatchmaking.OnLobbyCreated += OnLobbyCreated;
             SteamMatchmaking.OnLobbyEntered += OnLobbyEnteredHandler;
         }
@@ -76,9 +73,6 @@ namespace Infrastructure.Networking
         private void UnregisterHandlers()
         {
             SteamFriends.OnGameLobbyJoinRequested -= OnLobbyJoinRequestedHandler;
-
-            SteamMatchmaking.OnLobbyMemberJoined -= OnLobbyMemberJoin;
-            SteamMatchmaking.OnLobbyMemberLeave -= OnLobbyMemberLeave;
 
             SteamMatchmaking.OnLobbyCreated -= OnLobbyCreated;
             SteamMatchmaking.OnLobbyEntered -= OnLobbyEnteredHandler;
@@ -112,14 +106,6 @@ namespace Infrastructure.Networking
 
             _lobby = lobby;
             OnLobbyEntered?.Invoke(lobby);
-        }
-
-        private void OnLobbyMemberJoin(Lobby lobby, Friend friend)
-        {
-        }
-
-        private void OnLobbyMemberLeave(Lobby lobby, Friend friend)
-        {
         }
 
         #endregion
