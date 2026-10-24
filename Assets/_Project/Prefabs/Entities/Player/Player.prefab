@@ -298,8 +298,8 @@ MonoBehaviour:
   _enablePrediction: 1
   _predictionType: 0
   _localReconcileCorrectionType: 2
-  _graphicalObject: {fileID: 7919723927574350972}
   _detachGraphicalObject: 0
+  _graphicalObject: {fileID: 0}
   _enableStateForwarding: 1
   _networkTransform: {fileID: 0}
   _ownerInterpolation: 1
@@ -326,6 +326,7 @@ MonoBehaviour:
   <PredictedOwner>k__BackingField: {fileID: 0}
   NetworkBehaviours:
   - {fileID: -4774122594421845695}
+  - {fileID: -4297575997645814200}
   InitializedParentNetworkBehaviour: {fileID: 0}
   InitializedNestedNetworkObjects: []
   RuntimeParentNetworkBehaviour: {fileID: 0}
@@ -336,7 +337,7 @@ MonoBehaviour:
   _initializeOrder: 0
   _preventDespawnOnDisconnect: 0
   _defaultDespawnType: 0
-  _initializedTimestamp: -8584089468215530320
+  _initializedTimestamp: -8584087594374393554
 --- !u!114 &-4297575997645814200
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -349,9 +350,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 75c2d11ea90d499fa4a55f47ba066094, type: 3}
   m_Name: 
   m_EditorClassIdentifier: StoreSim.Gameplay::Gameplay.Entities.Player.CameraController
-  _componentIndexCache: 255
+  _componentIndexCache: 1
   _addedNetworkObject: {fileID: 1989722648672251411}
-  _networkObjectCache: {fileID: 0}
+  _networkObjectCache: {fileID: 1989722648672251411}
   _camera: {fileID: 1466673767908037648}
   _player: {fileID: 4616439687975551538}
 --- !u!143 &3765547314931973181

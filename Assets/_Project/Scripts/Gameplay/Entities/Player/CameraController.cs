@@ -85,11 +85,11 @@ namespace Gameplay.Entities.Player
         {
             if (!IsOwner) return;
 
-            CmdUpdateRotation(_yaw, _pitch);
+            UpdateRotationRPC(_yaw, _pitch);
         }
 
         [ServerRpc]
-        private void CmdUpdateRotation(float yaw, float pitch)
+        private void UpdateRotationRPC(float yaw, float pitch)
         {
             _syncedYaw.Value = yaw;
             _syncedPitch.Value = pitch;
