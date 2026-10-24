@@ -16,21 +16,16 @@ namespace Root
 
         protected override void OnBoot(IServiceLocator serviceLocator)
         {
-            serviceLocator.TryGetService<ILANNetworkService>(out var networkService);
+            if (!serviceLocator.TryGetService<ILANNetworkService>(out var networkService))
+                return;
 
-            _presenter.Initialize(networkService, _view, destroyCancellationToken);
+            if (!serviceLocator.TryGetService<NetworkManagerHandler>(out var handler))
+                return;
+            
+            _presenter.Initialize(networkService, _view);
 
-            if (serviceLocator.TryGetService<NetworkManagerHandler>(out var networkManagerHandler))
-            {
-                _sceneChanger = new SceneChanger();
-                _sceneChanger.Construct(networkManagerHandler.NetworkManager);
-                serviceLocator.Register(_sceneChanger);
-            }
-        }
-
-        private void OnDestroy()
-        {
-            _sceneChanger?.Dispose();
+            _sceneChanger = new SceneChanger(handler.NetworkManager, networkService);
+            serviceLocator.Register(_sceneChanger);
         }
     }
 }

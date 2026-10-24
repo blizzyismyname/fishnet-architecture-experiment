@@ -11,7 +11,7 @@ namespace Root
         
         protected override void OnBoot(IServiceLocator serviceLocator)
         {
-            serviceLocator.TryGetService<NetworkManagerHandler>(out NetworkManagerHandler networkManagerHandler);
+            serviceLocator.TryGetService(out NetworkManagerHandler networkManagerHandler);
             _clientJoinHandler.Construct(networkManagerHandler.NetworkManager);
         }
     }

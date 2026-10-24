@@ -1,7 +1,8 @@
 ﻿using System;
 using FishNet.Managing;
 using FishNet.Managing.Scened;
-using FishNet.Transporting;
+using Infrastructure.Networking;
+using R3;
 using Shared.SL;
 using UnityEngine;
 
@@ -9,26 +10,32 @@ namespace Gameplay.Systems
 {
     public class SceneChanger : IDisposable, IService
     {
-        private NetworkManager _networkManager;
+        private DisposableBag _disposables;
+        private bool _isDisposed;
+        
+        private readonly NetworkManager _networkManager;
+        private readonly INetworkService _networkService;
         private const string GameplaySceneName = "PlayerMovement_Test";
 
-        public void Construct(NetworkManager networkManager)
+        public SceneChanger(NetworkManager networkManager, INetworkService networkService)
         {
             _networkManager = networkManager;
+            _networkService = networkService;
 
-            _networkManager.ServerManager.OnServerConnectionState += ServerManager_OnServerConnectionState;
+            _networkService.OnHostStart.Subscribe(HandleHostStart).AddTo(ref _disposables);
         }
 
-        private void ServerManager_OnServerConnectionState(ServerConnectionStateArgs args)
+        private void HandleHostStart(Unit _)
         {
-            if (args.ConnectionState == LocalConnectionState.Started)
-            {
-                LoadGameplayScene();
-            }
+            if (_isDisposed) return;
+            LoadGameplayScene();
         }
-
+        
         private void LoadGameplayScene()
         {
+            if (_isDisposed)
+                throw new ObjectDisposedException(nameof(SceneChanger));
+
             SceneLoadData sld = new SceneLoadData(GameplaySceneName)
             {
                 ReplaceScenes = ReplaceOption.All
@@ -36,15 +43,15 @@ namespace Gameplay.Systems
 
             _networkManager.SceneManager.LoadGlobalScenes(sld);
 
-            Debug.Log($"[SceneChanger] Сервер запущен. Загрузка сцены: {GameplaySceneName}");
+            Debug.Log($"[SceneChanger] Loading scene: {GameplaySceneName}");
         }
 
         public void Dispose()
         {
-            if (_networkManager != null && _networkManager.ServerManager != null)
-            {
-                _networkManager.ServerManager.OnServerConnectionState -= ServerManager_OnServerConnectionState;
-            }
+            if (_isDisposed) return;
+            _isDisposed = true;
+
+            _disposables.Dispose();
         }
     }
 }

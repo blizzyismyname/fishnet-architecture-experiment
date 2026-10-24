@@ -16,7 +16,7 @@ namespace UI.Presenter.MainMenu
         private CancellationToken _destroyCancellationToken;
         private bool _isInitialized;
 
-        public void Initialize(ILANNetworkService networkService, MainMenuView view, CancellationToken destroyCancellationToken)
+        public void Initialize(ILANNetworkService networkService, MainMenuView view)
         {
             if (_isInitialized)
                 throw new InvalidOperationException($"[MainMenuPresenter] {gameObject.name} is already initialized.");
