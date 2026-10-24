@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Net;
 using System.Threading;
 using Cysharp.Threading.Tasks;
@@ -8,6 +8,7 @@ using FishNet.Managing.Server;
 using FishNet.Transporting;
 using FishNet.Transporting.Multipass;
 using FishNet.Transporting.Tugboat;
+using UnityEngine;
 using Result = Utils.Result;
 
 namespace Infrastructure.Networking
@@ -92,7 +93,10 @@ namespace Infrastructure.Networking
             var clientResult = await StartClientAsync(typeof(Tugboat), cancellationToken);
 
             if (clientResult.Type != Result.ResultType.Ok)
+            {
+                Debug.Log("[Connection] Rolling back host startup.");
                 Shutdown();
+            }
 
             return clientResult;
         }
@@ -123,7 +127,7 @@ namespace Infrastructure.Networking
 
                     case LocalConnectionState.Stopped:
                         source.TrySetResult(
-                            Result.Error("Failed to start the server."));
+                            Result.Error("Server connection stopped during startup."));
                         break;
                 }
             }
@@ -139,7 +143,7 @@ namespace Infrastructure.Networking
                 linkedCts.Token.ThrowIfCancellationRequested();
 
                 if (!serverManager.StartConnection())
-                    return Result.Error("Failed to start the server.");
+                    return Result.Error("Server StartConnection returned false.");
 
                 started = true;
 
@@ -152,12 +156,14 @@ namespace Infrastructure.Networking
             {
                 if (timeoutCts.IsCancellationRequested &&
                     !cancellationToken.IsCancellationRequested)
-                    return Result.Error("Connection startup timed out.");
+                    return Result.Error(
+                        $"Server startup timed out after {STARTUP_TIMEOUT_SECONDS}s.");
 
-                return Result.Error("Connection startup was cancelled.");
+                return Result.Error("Server startup cancelled.");
             }
             catch (Exception e)
             {
+                Debug.LogException(e);
                 return Result.Error(e.Message);
             }
             finally
@@ -193,7 +199,7 @@ namespace Infrastructure.Networking
 
                     case LocalConnectionState.Stopped:
                         source.TrySetResult(
-                            Result.Error("Failed to start the client."));
+                            Result.Error("Client connection stopped during startup."));
                         break;
                 }
             }
@@ -211,7 +217,7 @@ namespace Infrastructure.Networking
                 linkedCts.Token.ThrowIfCancellationRequested();
 
                 if (!clientManager.StartConnection())
-                    return Result.Error("Connection startup failed.");
+                    return Result.Error("Client StartConnection returned false.");
 
                 started = true;
 
@@ -224,12 +230,14 @@ namespace Infrastructure.Networking
             {
                 if (timeoutCts.IsCancellationRequested &&
                     !cancellationToken.IsCancellationRequested)
-                    return Result.Error("Connection startup timed out.");
+                    return Result.Error(
+                        $"Client startup timed out after {STARTUP_TIMEOUT_SECONDS}s.");
 
-                return Result.Error("Connection startup was cancelled.");
+                return Result.Error("Client startup cancelled.");
             }
             catch (Exception e)
             {
+                Debug.LogException(e);
                 return Result.Error(e.Message);
             }
             finally
@@ -267,6 +275,7 @@ namespace Infrastructure.Networking
             if (connection.IsHost)
                 return Result.Error("Cannot kick the host.");
 
+            Debug.Log($"[Connection] Kicking client {connection.ClientId} ({kickReason}).");
             _networkManager.ServerManager.Kick(connection, kickReason);
             return Result.Ok();
         }

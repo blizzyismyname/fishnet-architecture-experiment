@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using Cysharp.Threading.Tasks;
 using Steamworks;
 using Steamworks.Data;
@@ -12,6 +12,10 @@ namespace Infrastructure.Networking
         public event Action<Lobby> OnLobbyEntered;
 
         private Lobby? _lobby;
+
+        public SteamId SteamId => SteamClient.SteamId;
+        public bool IsLobbyOwner => _lobby?.Owner.Id == SteamClient.SteamId;
+        public ulong? LobbyId => _lobby?.Id;
 
         public SteamLobbyService()
         {
@@ -27,22 +31,23 @@ namespace Infrastructure.Networking
         public async UniTask<Result> CreateLobbyAsync()
         {
             if (_lobby.HasValue)
-            {
-                return Result.Error("You are already in lobby, can not create while in another lobby");
-            }
+                return Result.Error("Already in a lobby.");
+
+            Debug.Log("[Steam] Creating lobby...");
 
             try
             {
                 var lobby = await SteamMatchmaking.CreateLobbyAsync();
 
                 if (!lobby.HasValue)
-                {
-                    return Result.Error("Could not start steam lobby due to unexpected error");
-                }
+                    return Result.Error("Lobby creation failed.");
+
+                Debug.Log($"[Steam] Lobby created: {lobby.Value.Id}.");
             }
             catch (Exception e)
             {
-                return Result.Error($"Could not start steam lobby: {e.Message}");
+                Debug.LogException(e);
+                return Result.Error(e.Message);
             }
 
             return Result.Ok();
@@ -51,35 +56,32 @@ namespace Infrastructure.Networking
         public Result LeaveLobby()
         {
             if (!_lobby.HasValue)
-            {
-                return Result.Error("You are not in a lobby.");
-            }
+                return Result.Error("Not in a lobby.");
 
+            Debug.Log($"[Steam] Leaving lobby {_lobby.Value.Id}.");
             _lobby?.Leave();
             _lobby = null;
             return Result.Ok();
         }
 
-        #region Handlers and registration
-
         private void RegisterHandlers()
         {
-            SteamFriends.OnGameLobbyJoinRequested += OnLobbyJoinRequestedHandler;
-
-            SteamMatchmaking.OnLobbyCreated += OnLobbyCreated;
-            SteamMatchmaking.OnLobbyEntered += OnLobbyEnteredHandler;
+            SteamFriends.OnGameLobbyJoinRequested += HandleGameLobbyJoinRequested;
+            SteamMatchmaking.OnLobbyCreated += HandleLobbyCreated;
+            SteamMatchmaking.OnLobbyEntered += HandleLobbyEntered;
         }
 
         private void UnregisterHandlers()
         {
-            SteamFriends.OnGameLobbyJoinRequested -= OnLobbyJoinRequestedHandler;
-
-            SteamMatchmaking.OnLobbyCreated -= OnLobbyCreated;
-            SteamMatchmaking.OnLobbyEntered -= OnLobbyEnteredHandler;
+            SteamFriends.OnGameLobbyJoinRequested -= HandleGameLobbyJoinRequested;
+            SteamMatchmaking.OnLobbyCreated -= HandleLobbyCreated;
+            SteamMatchmaking.OnLobbyEntered -= HandleLobbyEntered;
         }
 
-        private void OnLobbyJoinRequestedHandler(Lobby lobby, SteamId steamId)
+        private void HandleGameLobbyJoinRequested(Lobby lobby, SteamId steamId)
         {
+            Debug.Log($"[Steam] Friend {steamId} invited, joining lobby {lobby.Id}...");
+
             try
             {
                 lobby.Join();
@@ -90,28 +92,30 @@ namespace Infrastructure.Networking
             }
         }
 
-        private void OnLobbyCreated(Steamworks.Result result, Lobby lobby)
+        private void HandleLobbyCreated(Steamworks.Result result, Lobby lobby)
         {
+            if (result != Steamworks.Result.OK)
+            {
+                Debug.LogError($"[Steam] Lobby creation failed: {result}.");
+                return;
+            }
+
             lobby.SetJoinable(true);
             lobby.SetFriendsOnly();
         }
 
-        private void OnLobbyEnteredHandler(Lobby lobby)
+        private void HandleLobbyEntered(Lobby lobby)
         {
             if (_lobby.HasValue)
             {
+                Debug.LogWarning($"[Steam] Already in a lobby, leaving extra lobby {lobby.Id}.");
                 lobby.Leave();
                 return;
             }
 
             _lobby = lobby;
+            Debug.Log($"[Steam] Entered lobby {lobby.Id}.");
             OnLobbyEntered?.Invoke(lobby);
         }
-
-        #endregion
-
-        public SteamId SteamId => SteamClient.SteamId;
-        public bool IsLobbyOwner => _lobby?.Owner.Id == SteamClient.SteamId;
-        public ulong? LobbyId => _lobby?.Id;
     }
 }

@@ -1,4 +1,4 @@
-﻿using System.Net;
+using System.Net;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using FishNet.Connection;
@@ -7,6 +7,7 @@ using FishNet.Managing.Server;
 using R3;
 using Steamworks;
 using Steamworks.Data;
+using UnityEngine;
 using Result = Utils.Result;
 
 namespace Infrastructure.Networking
@@ -19,7 +20,7 @@ namespace Infrastructure.Networking
         private readonly Subject<Unit> _onHostStart = new();
         private readonly Subject<Unit> _onClientStart = new();
         private readonly Subject<Result> _onError = new();
-        
+
         public Observable<Unit> OnHostStart => _onHostStart;
         public Observable<Unit> OnClientStart => _onClientStart;
         public Observable<Result> OnError => _onError;
@@ -52,6 +53,7 @@ namespace Infrastructure.Networking
         {
             if (!_lobbyService.IsLobbyOwner)
             {
+                Debug.Log($"[Network] Connecting to host {lobby.Owner.Id.Value}...");
                 _connectionService.SetTargetSteamID(lobby.Owner.Id.Value);
                 StartSteamClientAsync().Forget();
             }
@@ -63,32 +65,33 @@ namespace Infrastructure.Networking
 
             if (!result.IsSuccess)
             {
+                Debug.LogError($"[Network] Steam client failed: {result.Message}");
                 _onError.OnNext(result);
                 return result;
             }
-            
+
+            Debug.Log("[Network] Steam client connected.");
             _onClientStart.OnNext(Unit.Default);
             return result;
         }
 
         public async UniTask<Result> StartHostAsync(CancellationToken cancellationToken = default)
         {
+            Debug.Log("[Network] Starting host...");
+
             var result = await _lobbyService.CreateLobbyAsync();
 
+            if (result.IsSuccess)
+                result = await _connectionService.StartHostAsync(cancellationToken);
+
             if (!result.IsSuccess)
             {
+                Debug.LogError($"[Network] Host failed: {result.Message}");
                 _onError.OnNext(result);
                 return result;
             }
 
-            result = await _connectionService.StartHostAsync(cancellationToken);
-
-            if (!result.IsSuccess)
-            {
-                _onError.OnNext(result);
-                return result;
-            }
-
+            Debug.Log("[Network] Host started.");
             _onHostStart.OnNext(Unit.Default);
 
             return result;
@@ -96,20 +99,25 @@ namespace Infrastructure.Networking
 
         public async UniTask<Result> StartLANClientAsync(CancellationToken cancellationToken = default)
         {
+            Debug.Log("[Network] Starting LAN client...");
+
             var result = await _connectionService.StartLANClientAsync(cancellationToken);
 
             if (!result.IsSuccess)
             {
+                Debug.LogError($"[Network] LAN client failed: {result.Message}");
                 _onError.OnNext(result);
                 return result;
             }
-            
+
+            Debug.Log("[Network] LAN client connected.");
             _onClientStart.OnNext(Unit.Default);
             return result;
         }
 
         public void Shutdown()
         {
+            Debug.Log("[Network] Shutting down...");
             _connectionService.Dispose();
             _lobbyService.Dispose();
         }
