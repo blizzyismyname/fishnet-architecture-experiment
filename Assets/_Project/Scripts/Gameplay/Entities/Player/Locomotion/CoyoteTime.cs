@@ -6,6 +6,7 @@ namespace Gameplay.Entities.Player
     {
         private readonly PlayerConfig _playerConfig;
         public bool Value { get; private set; }
+        public float Remaining => _timer;
         private float _timer;
         private bool _jumping;
 
@@ -29,6 +30,11 @@ namespace Gameplay.Entities.Player
                 _timer = _playerConfig.CoyoteTime;
                 Value = true;
             }
+        }
+
+        public void SetRemaining(float remaining)
+        {
+            _timer = remaining;
         }
 
         public void SetIsJumping(bool value)

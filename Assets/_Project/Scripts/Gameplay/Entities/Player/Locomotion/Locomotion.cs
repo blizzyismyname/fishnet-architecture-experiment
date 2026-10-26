@@ -87,6 +87,11 @@ namespace Gameplay.Entities.Player
             ApplyVelocityChange(direction, speed, deltaTime, mode, duration, isLocalSpace, axesToUpdate, isAdditive: true);
         }
 
+        public void SetCollisionFlags(CollisionFlags collisionFlags)
+        {
+            CollisionFlags = collisionFlags;
+        }
+
         private void ApplyVelocityChange(
             Vector3 direction,
             float speed,

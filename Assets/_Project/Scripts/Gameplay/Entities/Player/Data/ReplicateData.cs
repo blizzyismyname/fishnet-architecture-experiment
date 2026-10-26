@@ -5,21 +5,21 @@ namespace Gameplay.Entities.Player
 {
     public struct ReplicateData : IReplicateData
     {
-        public readonly float DeltaTime;
         public readonly InputSnapshot InputSnapshot;
-        public readonly bool CanSprint;
         public readonly bool JumpBuffered;
+        public float Yaw;
+        public float Pitch;
 
-        public ReplicateData(float deltaTime,
+        public ReplicateData(
             InputSnapshot inputSnapshot,
-            bool canSprint,
-            bool jumpBuffered
-            ) : this()
+            bool jumpBuffered, 
+            float yaw, 
+            float pitch) : this()
         {
-            DeltaTime = deltaTime;
             InputSnapshot = inputSnapshot;
-            CanSprint = canSprint;
             JumpBuffered = jumpBuffered;
+            Yaw = yaw;
+            Pitch = pitch;
         }
         
         private uint _tick;

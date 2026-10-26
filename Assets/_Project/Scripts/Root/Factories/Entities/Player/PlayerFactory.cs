@@ -11,14 +11,14 @@ namespace Root.Factories
     public class PlayerFactory : IFactory<NetworkObject>
     {
         private readonly NetworkObject _prefab;
-        private readonly PlayerConfig _config;
+        private readonly PlayerConfig _playerConfig;
         private readonly CameraConfig _cameraConfig;
         private readonly GameInput _gameInput;
 
-        public PlayerFactory(NetworkObject prefab, PlayerConfig config, CameraConfig cameraConfig, GameInput gameInput)
+        public PlayerFactory(NetworkObject prefab, PlayerConfig playerConfig, CameraConfig cameraConfig, GameInput gameInput)
         {
             _prefab = prefab;
-            _config = config;
+            _playerConfig = playerConfig;
             _cameraConfig = cameraConfig;
             _gameInput = gameInput;
         }
@@ -29,12 +29,12 @@ namespace Root.Factories
             var player = instance.GetComponent<Player>();
             var cc = instance.GetComponent<CharacterController>();
             var cameraController = instance.GetComponent<CameraController>();
-            var input = _gameInput;
+            var viewAngles = instance.GetComponent<ViewAngles>();
 
             var locomotion = new Locomotion(cc, instance.transform);
-            var coyoteTime = new CoyoteTime(_config);
-            var jumpBuffer = new InputBuffer(() => input.Jump, () => _config.JumpBufferTime);
-            var ceilingChecker = new SurfaceChecker(_config.CeilingCheckerConfig, instance.transform);
+            var coyoteTime = new CoyoteTime(_playerConfig);
+            var jumpBuffer = new InputBuffer(() => _gameInput.Jump, () => _playerConfig.JumpBufferTime);
+            var ceilingChecker = new SurfaceChecker(_playerConfig.CeilingCheckerConfig, instance.transform);
 
             var dependencies = new StateMachineBuilder.StateMachineDependencies(
                 locomotion,
@@ -44,20 +44,23 @@ namespace Root.Factories
             );
 
             var initialStateData = new TickData();
-            var stateMachine = StateMachineBuilder.BuildStateMachine(dependencies, _config, initialStateData);
+            var stateMachine = StateMachineBuilder.BuildStateMachine(dependencies, _playerConfig, initialStateData);
             var selector = StateMachineBuilder.BuildSelector(dependencies, stateMachine);
 
+            viewAngles.Construct(_cameraConfig, _gameInput);
+            
             player.Construct(
                 cc,
-                input,
+                _gameInput,
                 locomotion,
                 stateMachine,
                 selector,
                 coyoteTime,
-                jumpBuffer
+                jumpBuffer,
+                viewAngles
             );
 
-            cameraController.Construct(input, _cameraConfig);
+            cameraController.Construct(viewAngles);
 
             return instance;
         }

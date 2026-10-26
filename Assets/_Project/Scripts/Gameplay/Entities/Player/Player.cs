@@ -16,6 +16,7 @@ namespace Gameplay.Entities.Player
         private Selector<PlayerState, TickData> _selector;
         private CoyoteTime _coyoteTime;
         private InputBuffer _jumpBuffer;
+        private ViewAngles _viewAngles;
 
         public void Construct(
             CharacterController cc,
@@ -24,7 +25,8 @@ namespace Gameplay.Entities.Player
             StateMachine<PlayerState, TickData> stateMachine,
             Selector<PlayerState, TickData> selector,
             CoyoteTime coyoteTime,
-            InputBuffer jumpBuffer)
+            InputBuffer jumpBuffer,
+            ViewAngles viewAngles)
         {
             _cc = cc;
             _input = input;
@@ -33,6 +35,7 @@ namespace Gameplay.Entities.Player
             _selector = selector;
             _coyoteTime = coyoteTime;
             _jumpBuffer = jumpBuffer;
+            _viewAngles = viewAngles;
         }
 
         public override void OnStartNetwork()
@@ -67,31 +70,24 @@ namespace Gameplay.Entities.Player
         private ReplicateData CreateReplicate()
         {
             var inputSnapshot = _input.GetInputSnapshot();
-    
-            bool grounded = (_locomotion.CollisionFlags & CollisionFlags.Below) != 0;
-            float deltaTime = (float)TimeManager.TickDelta;
-            
-            _coyoteTime.Tick(deltaTime, grounded);
-            
-            bool canSprint = inputSnapshot.Sprint; 
             bool jumpBuffered = _jumpBuffer.Value;
 
             return new ReplicateData(
-                deltaTime,
                 inputSnapshot,
-                canSprint,
-                jumpBuffered
+                jumpBuffered,
+                _viewAngles.Yaw,
+                _viewAngles.Pitch
             );
         }
         
         public override void CreateReconcile()
         {
-            if (!IsServerStarted)
-                return;
-
             var reconcileData = new ReconcileData(
                 transform.position,
-                _locomotion.Velocity
+                _locomotion.Velocity,
+                _stateMachine.StateType,
+                _coyoteTime.Remaining,
+                _locomotion.CollisionFlags
             );
             
             Reconcile(reconcileData);
@@ -101,32 +97,43 @@ namespace Gameplay.Entities.Player
         private void Replicate(ReplicateData networkData, ReplicateState state = ReplicateState.Invalid, Channel channel = Channel.Unreliable)
         {
             CollisionFlags collisionFlags = _locomotion.CollisionFlags;
-            bool isGrounded = (collisionFlags & CollisionFlags.Below) != 0;
-            bool jumpBuffered = _jumpBuffer.Value;
+            float deltaTime = (float)TimeManager.TickDelta;
+            bool grounded = (collisionFlags & CollisionFlags.Below) != 0;
+            
+            _coyoteTime.Tick(deltaTime, grounded);
+
+            bool jumpBuffered = networkData.JumpBuffered;
             bool hasCoyoteTime = _coyoteTime.Value;
 
             var tickData = new TickData(
-                networkData.DeltaTime,
+                deltaTime,
                 networkData.InputSnapshot.InputVector,
                 networkData.InputSnapshot.Crouch,
                 networkData.InputSnapshot.Sprint,
                 collisionFlags,
-                isGrounded,
-                networkData.CanSprint,
+                grounded,
                 jumpBuffered,
                 hasCoyoteTime
             );
 
+            transform.rotation = Quaternion.Euler(0, networkData.Yaw, 0);
+
             _selector.SelectNextState(tickData);
             _stateMachine.Tick(tickData);
-            _locomotion.Tick(tickData.DeltaTime);
+            _locomotion.Tick(deltaTime);
         }
 
         [Reconcile]
         private void Reconcile(ReconcileData data, Channel channel = Channel.Unreliable)
         {
+            _cc.enabled = false;
             transform.position = data.Position;
+            _cc.enabled = true;
+            
+            _stateMachine.ForceSetState(data.State);
             _locomotion.SetVelocity(data.Velocity);
+            _locomotion.SetCollisionFlags(data.CollisionFlags);
+            _coyoteTime.SetRemaining(data.CoyoteRemaining);
         }
     }
 }

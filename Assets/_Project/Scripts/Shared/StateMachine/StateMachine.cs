@@ -47,6 +47,16 @@ namespace Shared.StateMachine
             }
         }
 
+        public void ForceSetState(TState newState)
+        {
+            if (_states.TryGetValue(newState, out var state))
+            {
+                _state = state;
+                StateType = newState;
+                OnStateChange?.Invoke(newState);
+            }
+        }
+
         public bool HasState(TState state)
         {
             return _states.ContainsKey(state);
@@ -94,6 +104,16 @@ namespace Shared.StateMachine
                 _state = state;
                 StateType = newState;
                 _state?.Enter(arg);
+                OnStateChange?.Invoke(newState);
+            }
+        }
+        
+        public void ForceSetState(TState newState)
+        {
+            if (_states.TryGetValue(newState, out var state))
+            {
+                _state = state;
+                StateType = newState;
                 OnStateChange?.Invoke(newState);
             }
         }

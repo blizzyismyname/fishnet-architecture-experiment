@@ -10,7 +10,6 @@ namespace Gameplay.Entities.Player
         public readonly bool SprintPressed;
         public readonly CollisionFlags CollisionFlags;
         public readonly bool IsGrounded;
-        public readonly bool CanSprint;
         public readonly bool JumpBuffered;
         public readonly bool HasCoyoteTime;
 
@@ -21,7 +20,6 @@ namespace Gameplay.Entities.Player
             bool sprintPressed,
             CollisionFlags collisionFlags,
             bool isGrounded,
-            bool canSprint,
             bool jumpBuffered,
             bool hasCoyoteTime)
         {
@@ -31,7 +29,6 @@ namespace Gameplay.Entities.Player
             SprintPressed = sprintPressed;
             CollisionFlags = collisionFlags;
             IsGrounded = isGrounded;
-            CanSprint = canSprint;
             JumpBuffered = jumpBuffered;
             HasCoyoteTime = hasCoyoteTime;
         }

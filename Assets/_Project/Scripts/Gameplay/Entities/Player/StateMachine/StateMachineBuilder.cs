@@ -56,7 +56,7 @@ namespace Gameplay.Entities.Player
                 PlayerState.Sprint,
                 PlayerStateExtensions.AllHashSet(),
                 ctx => ctx.MoveInput.sqrMagnitude > float.Epsilon &&
-                       ctx.SprintPressed && ctx.CanSprint,
+                       ctx.SprintPressed,
                 20);
 
             transitionBuilder.Register(
