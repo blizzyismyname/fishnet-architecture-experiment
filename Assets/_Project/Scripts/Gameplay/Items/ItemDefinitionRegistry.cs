@@ -2,16 +2,16 @@
 
 namespace Gameplay.Items
 {
-    public class ItemDefinitionRegistry
+    public class ItemDefinitionRegistry : IItemDefinitionRegistry
     {
-        private Dictionary<string, ItemDefinition> _items = new();
+        private Dictionary<string, IItemDefinition> _items = new();
 
-        public bool TryGet(string id, out ItemDefinition itemDefinition)
+        public bool TryGet(string id, out IItemDefinition itemDefinition)
         {
             return _items.TryGetValue(id, out itemDefinition);
         }
 
-        public bool TryRegister(ItemDefinition itemDefinition)
+        public bool TryRegister(IItemDefinition itemDefinition)
         {
             return _items.TryAdd(itemDefinition.Id, itemDefinition);
         }

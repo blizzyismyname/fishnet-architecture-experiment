@@ -1,10 +1,8 @@
-﻿using Gameplay.Items;
-
-namespace Core.Contracts
+﻿namespace Gameplay.Items
 {
     public interface IItemDefinitionRegistry
     {
-        bool TryGet(string id, out ItemDefinition itemDefinition);
-        bool TryRegister(ItemDefinition itemDefinition);
+        bool TryGet(string id, out IItemDefinition itemDefinition);
+        bool TryRegister(IItemDefinition itemDefinition);
     }
 }
