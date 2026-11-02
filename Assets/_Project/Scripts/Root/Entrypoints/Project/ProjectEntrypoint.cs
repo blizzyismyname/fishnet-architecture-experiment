@@ -1,21 +1,24 @@
 ﻿using Core;
+using Infrastructure.Networking;
 using Infrastructure.Networking.Pooling;
+using Infrastructure.SceneManagement;
 using Shared.SL;
 using UnityEngine;
 
 namespace Root
 {
-    public class ProjectEntrypoint
+    public static class ProjectEntrypoint
     {
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         public static void Initialize()
         {
             var serviceLocator = SetupServiceLocator();
-            
+
             var networkObjectPool = SetupNetworking(serviceLocator);
+            SetupScenes(serviceLocator);
             SetupInput(serviceLocator);
             SetupFactories(serviceLocator, networkObjectPool);
-            
+
             SetupProjectContext(serviceLocator);
 
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
@@ -34,12 +37,23 @@ namespace Root
             return networkingBootstrap.Boot(serviceLocator);
         }
 
+        private static void SetupScenes(IServiceLocator serviceLocator)
+        {
+            if (!serviceLocator.TryGetService<NetworkManagerHandler>(out var handler))
+            {
+                Debug.LogError($"[{nameof(ProjectEntrypoint)}] {nameof(NetworkManagerHandler)} is not registered");
+                return;
+            }
+
+            serviceLocator.Register(new SceneChanger(handler.NetworkManager.SceneManager));
+        }
+
         private static void SetupInput(IServiceLocator serviceLocator)
         {
             var inputBootstrap = new InputBootstrap();
             inputBootstrap.Boot(serviceLocator);
         }
-        
+
         private static void SetupFactories(IServiceLocator serviceLocator, NetworkObjectPool networkObjectPool)
         {
             var factoriesBootstrap = new FactoriesBootstrap();

@@ -2584,6 +2584,52 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1812034069}
   m_CullTransparentMesh: 1
+--- !u!1 &1956128054
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1956128056}
+  - component: {fileID: 1956128055}
+  m_Layer: 0
+  m_Name: HostStartHandler
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1956128055
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1956128054}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a44289c70f2b477591aaa8e55b96912c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: StoreSim.Gameplay::Gameplay.Systems.HostStartHandler
+  _scene: {fileID: 102900000, guid: 5b2c72c4a8233de43a886631548bc8a4, type: 3}
+  _sceneName: PlayerMovement_Test
+--- !u!4 &1956128056
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1956128054}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2008718959
 GameObject:
   m_ObjectHideFlags: 0
@@ -2996,6 +3042,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: StoreSim.Root::Root.MainMenuSceneEntrypoint
   _view: {fileID: 1337027583}
   _presenter: {fileID: 1352312218}
+  _hostStartHandler: {fileID: 1956128055}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -3004,3 +3051,4 @@ SceneRoots:
   - {fileID: 2125102049}
   - {fileID: 949410950}
   - {fileID: 995563860}
+  - {fileID: 1956128056}
