@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace Gameplay.Configs
 {
-    [CreateAssetMenu(fileName = "NewItemDefinition", menuName = "Configs/Gameplay/Items/Item Definition")]
+    [CreateAssetMenu(fileName = "NewItemDefinition", menuName = "Configs/Items/Item Definition")]
     public class ItemDefinitionConfig : ScriptableObject, IItemDefinition
     {
         [field: SerializeField] public string Id { get; private set; }

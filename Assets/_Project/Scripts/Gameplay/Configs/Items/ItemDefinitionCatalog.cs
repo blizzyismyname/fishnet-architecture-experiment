@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace Gameplay.Configs
 {
-    [CreateAssetMenu(menuName = "Configs/Gameplay/Items/Item Definition Catalog")]
+    [CreateAssetMenu(menuName = "Configs/Items/Item Definition Catalog")]
     public class ItemDefinitionCatalog : ScriptableObject
     {
         [SerializeField] private List<ItemDefinitionConfig> _definitions = new();
