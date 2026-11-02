@@ -2,7 +2,7 @@
 
 namespace Gameplay.Configs
 {
-    [CreateAssetMenu(fileName = "InteractorConfig", menuName = "Configs/Gameplay/Entities/Player/InteractorConfig")]
+    [CreateAssetMenu(fileName = "InteractorConfig", menuName = "Configs/Entities/Player/InteractorConfig")]
     public class InteractorConfig : ScriptableObject
     {
         [field: SerializeField] public float MaxDistance { get; private set; } = 3f;
