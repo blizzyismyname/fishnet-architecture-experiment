@@ -240,6 +240,7 @@ GameObject:
   - component: {fileID: 2879113065130110678}
   - component: {fileID: 1989722648672251411}
   - component: {fileID: -4297575997645814200}
+  - component: {fileID: 6040718134519673054}
   - component: {fileID: 3765547314931973181}
   m_Layer: 0
   m_Name: Player
@@ -367,6 +368,22 @@ MonoBehaviour:
   _addedNetworkObject: {fileID: 1989722648672251411}
   _networkObjectCache: {fileID: 1989722648672251411}
   _camera: {fileID: 1466673767908037648}
+--- !u!114 &6040718134519673054
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4616439687975551538}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4254fba05ba04f539351fc4675af41ed, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: StoreSim.Gameplay::Gameplay.Entities.Player.Interactor
+  _componentIndexCache: 255
+  _addedNetworkObject: {fileID: 1989722648672251411}
+  _networkObjectCache: {fileID: 0}
+  _interactorTransform: {fileID: 5487576184839245723}
 --- !u!143 &3765547314931973181
 CharacterController:
   m_ObjectHideFlags: 0

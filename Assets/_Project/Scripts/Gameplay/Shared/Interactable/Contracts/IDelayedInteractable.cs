@@ -1,9 +1,6 @@
 ﻿namespace Gameplay.Shared
 {
-    /// <summary>
-    /// Represents an object that can be interacted with.
-    /// </summary>
-    public interface IInteractable
+    public interface IDelayedInteractable : IInteractable
     {
         /// <summary>
         /// Gets the current interaction progress, ranging from 0 to 1.
@@ -11,11 +8,7 @@
         float InteractionProgress { get; }
 
         float InteractionDuration { get; }
-
-        bool HasProgress { get; }
-
-        bool CanInteract { get; }
-
+        
         /// <summary>
         /// Starts the interaction with this object.
         /// </summary>

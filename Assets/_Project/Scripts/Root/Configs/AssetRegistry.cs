@@ -35,6 +35,9 @@ namespace Root.Configs
 
         [field: SerializeField, Required]
         public CameraConfig CameraConfig { get; private set; }
+        
+        [field: SerializeField, Required]
+        public InteractorConfig InteractorConfig { get; private set; }
 
         #endregion
     }
