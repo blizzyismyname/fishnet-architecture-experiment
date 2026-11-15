@@ -384,8 +384,9 @@ MonoBehaviour:
   _addedNetworkObject: {fileID: 1989722648672251411}
   _networkObjectCache: {fileID: 0}
   _interactorTransform: {fileID: 5487576184839245723}
-  _processors:
+  _instantProcessors:
   - rid: 4830538659477585971
+  _delayedProcessors:
   - rid: 4830538659477585972
   references:
     version: 2

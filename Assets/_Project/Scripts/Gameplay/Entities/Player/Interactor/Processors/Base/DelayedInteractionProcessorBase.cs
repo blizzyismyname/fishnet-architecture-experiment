@@ -1,11 +1,14 @@
-﻿using System;
+using System;
 using Gameplay.Shared;
 
 namespace Gameplay.Entities.Player
 {
     [Serializable]
-    public abstract class InteractionProcessor<T> : IInteractionProcessor where T : class, IInteractable
+    public abstract class DelayedInteractionProcessorBase<T> : IDelayedInteractionProcessor
+        where T : class, IDelayedInteractable
     {
+        public event Action Completed;
+
         public abstract bool MatchesTarget(IInteractable interactable);
 
         public bool CanProcess(IInteractable interactable) => interactable is T;
@@ -19,5 +22,7 @@ namespace Gameplay.Entities.Player
         protected abstract bool OnProcess(T interactable);
 
         protected abstract void OnStop();
+
+        protected void RaiseCompleted() => Completed?.Invoke();
     }
 }

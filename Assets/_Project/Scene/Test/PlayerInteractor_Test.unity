@@ -696,6 +696,7 @@ MonoBehaviour:
   _clientJoinHandler: {fileID: 612193245}
   _delayedInteractablePrefab: {fileID: -8061629517382276580, guid: ca8c7f263a3e9c54297fa2376988a9a9, type: 3}
   _instantInteractablePrefab: {fileID: -1302614825067530311, guid: 348ea9446335d0a428706427a60d45da, type: 3}
+  _combinedInteractablePrefab: {fileID: -8061629517382276580, guid: 91681de6e7cd4df0b8a726da0842f03f, type: 3}
 --- !u!1 &1836277563
 GameObject:
   m_ObjectHideFlags: 0

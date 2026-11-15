@@ -16,3 +16,4 @@ MonoBehaviour:
   <InteractableLayer>k__BackingField:
     serializedVersion: 2
     m_Bits: 4294967295
+  <HoldThreshold>k__BackingField: 0.2
