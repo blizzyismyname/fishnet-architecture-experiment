@@ -60,7 +60,7 @@ namespace Root.Factories
             var selector = StateMachineBuilder.BuildSelector(dependencies, stateMachine);
 
             viewAngles.Construct(_cameraConfig, _gameInput);
-            interactor.Construct(_gameInput, _interactorConfig, _timeManager);
+            interactor.Construct(_gameInput, _interactorConfig, _timeManager, viewAngles);
             
             player.Construct(
                 cc,

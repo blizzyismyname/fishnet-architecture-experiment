@@ -81,8 +81,17 @@ namespace Infrastructure.Networking.Pooling
         {
             if (!_factories.TryGetValue(key, out IFactory<NetworkObject> factory))
             {
-                throw new KeyNotFoundException(
-                    $"Factory for prefab '{key.prefabId}' in collection '{key.collectionId}' was not registered.");
+                NetworkObject prefab = NetworkManager.GetPrefab(key.prefabId, true);
+                if (prefab == null)
+                {
+                    throw new KeyNotFoundException(
+                        $"Factory for prefab ID '{key.prefabId}' in collection '{key.collectionId}' was not registered and prefab could not be found.");
+                }
+
+                Debug.LogWarning($"[NetworkObjectPool] No factory found for prefab ID '{key.prefabId}' (collection '{key.collectionId}', name '{prefab.name}'). Falling back to DefaultNetworkObjectFactory.");
+
+                factory = new DefaultNetworkObjectFactory(prefab);
+                _factories[key] = factory;
             }
 
             return factory.Create();

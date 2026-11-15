@@ -25,5 +25,11 @@ namespace Utils
         {
             return new Vector3(v.x, 0f, v.y);
         }
+
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public static Vector3 DirectionFromPitchYaw(float pitch, float yaw)
+        {
+            return Quaternion.Euler(pitch, yaw, 0f) * Vector3.forward;
+        }
     }
 }
