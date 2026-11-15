@@ -3,26 +3,11 @@ using SaintsField;
 using SaintsField.Playa;
 using UnityEngine;
 
-#if UNITY_EDITOR
-using System;
-#endif
-
 namespace Gameplay.Configs
 {
     [CreateAssetMenu(fileName = "PlayerConfig", menuName = "Configs/Entities/Player/Player", order = 0)]
     public class PlayerConfig : ScriptableObject
     {
-#if UNITY_EDITOR
-
-        public event Action OnChanged;
-
-        private void OnValidate()
-        {
-            OnChanged?.Invoke();
-        }
-
-#endif
-
         [field: LayoutStart("Tabs", ELayout.Tab)]
 
         #region Locomotion
@@ -109,9 +94,6 @@ namespace Gameplay.Configs
 
         [field: SerializeField, MinValue(0f), OverlayText("<color=grey>m/s")]
         public float GroundedGravitationalVelocity { get; private set; } = 2f;
-
-        [field: SerializeField, MinValue(0f), OverlayText("<color=grey>m/s²")]
-        public float DashGravitationalAcceleration { get; private set; } = 2f;
 
         [field: LayoutEnd("Tabs/Physics/Gravity")]
 

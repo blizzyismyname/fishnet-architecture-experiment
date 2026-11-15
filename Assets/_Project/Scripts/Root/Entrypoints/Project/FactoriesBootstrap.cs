@@ -1,5 +1,6 @@
 ﻿using System;
 using Infrastructure;
+using Infrastructure.Networking;
 using Infrastructure.Networking.Pooling;
 using Root.Configs;
 using Root.Factories;
@@ -42,13 +43,19 @@ namespace Root
                 throw new InvalidOperationException("CameraConfig is missing in AssetRegistry.");
             }
 
-            if (!serviceLocator.TryGetService<GameInput>(out var gameInput))
+            var interactorConfig = assetRegistry.InteractorConfig;
+            if (interactorConfig == null)
             {
-                Debug.LogError("[FactoriesBootstrap] GameInput service is not registered in IServiceLocator.");
-                throw new InvalidOperationException("GameInput service is not registered in IServiceLocator.");
+                Debug.LogError("[FactoriesBootstrap] InteractorConfig is missing in AssetRegistry.");
+                throw new InvalidOperationException("InteractorConfig is missing in AssetRegistry.");
             }
 
-            var playerFactory = new PlayerFactory(playerPrefab, playerConfig, cameraConfig, gameInput);
+            var gameInput = serviceLocator.GetService<GameInput>();
+            var networkManager = serviceLocator.GetService<NetworkManagerHandler>().NetworkManager;
+
+            var timeManager = networkManager.TimeManager;
+            
+            var playerFactory = new PlayerFactory(playerPrefab, playerConfig, cameraConfig, interactorConfig, gameInput, timeManager);
             networkObjectPool.RegisterFactory(playerPrefab, playerFactory);
 
             Debug.Log("[FactoriesBootstrap] PlayerFactory successfully registered.");

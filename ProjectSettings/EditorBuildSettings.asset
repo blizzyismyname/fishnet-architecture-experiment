@@ -8,6 +8,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Project/Scene/Test/PlayerMovement_Test.unity
     guid: 5b2c72c4a8233de43a886631548bc8a4
+  - enabled: 1
+    path: Assets/_Project/Scene/Test/PlayerInteractor_Test.unity
+    guid: 39df455d8fd3b754985cdfc5bc80e719
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 03a0eca2f1296dc4ab45141b438a19f3, type: 3}
   m_UseUCBPForAssetBundles: 0

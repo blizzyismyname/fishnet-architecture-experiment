@@ -9,8 +9,8 @@ namespace Infrastructure
     {
         private readonly InputActions _inputActions;
 
-        public event Action OnInteract;
-        public event Action OnInteractReleased;
+        public event Action OnInteractStart;
+        public event Action OnInteractStop;
         public event Action OnDrop;
 
         public Vector2 MoveInput => _inputActions.Player.Move.ReadValue<Vector2>();
@@ -113,13 +113,13 @@ namespace Infrastructure
         private void HandleInteractInputStarted(InputAction.CallbackContext _)
         {
             Interact = true;
-            OnInteract?.Invoke();
+            OnInteractStart?.Invoke();
         }
 
         private void HandleInteractInputCanceled(InputAction.CallbackContext _)
         {
             Interact = false;
-            OnInteractReleased?.Invoke();
+            OnInteractStop?.Invoke();
         }
 
         private void HandleDropInputStarted(InputAction.CallbackContext _)

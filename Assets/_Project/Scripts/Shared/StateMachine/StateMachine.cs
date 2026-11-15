@@ -9,6 +9,7 @@ namespace Shared.StateMachine
 
         private IState _state;
         public TState StateType { get; private set; }
+        public IState CurrentState => _state;
 
         public bool IsCurrentStateSatisfied => _state.IsSatisfied();
 
