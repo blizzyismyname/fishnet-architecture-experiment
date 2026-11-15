@@ -6,9 +6,7 @@ namespace Gameplay
 {
     public class InstantInteractable : NetworkBehaviour, IInstantInteractable
     {
-        [SerializeField] private bool _canInteract = true;
-
-        public bool CanInteract => IsServerStarted && _canInteract;
+        public bool CanInteract => true;
 
         public void Interact()
         {
