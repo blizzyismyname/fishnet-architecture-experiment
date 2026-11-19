@@ -8,15 +8,12 @@ namespace Gameplay.Configs
     public class ItemDefinitionConfig : ScriptableObject, IItemDefinition
     {
         [field: SerializeField] public string Id { get; private set; }
-        [field: SerializeField] public string DisplayName { get; private set; }
-        [field: SerializeField, TextArea] public string Description { get; private set; }
-        [field: SerializeField] public string[] TraitsDescriptions { get; private set; }
         
-        [SerializeReference] public List<ItemTraitBase> _traits;
+        [SerializeReference] public List<IItemTrait> _traits;
 
-        public bool TryGet<T>(out T trait) where T : ItemTraitBase
+        public bool TryGetTrait<T>(out T trait) where T : class, IItemTrait
         {
-            trait = null;
+            trait = default(T);
             
             if (_traits == null) return false;
 
@@ -30,6 +27,17 @@ namespace Gameplay.Configs
             }
 
             return false;
+        }
+
+        public void GetTraits<T>(List<T> traits) where T : class, IItemTrait
+        {
+            if (_traits == null) return;
+
+            foreach (var traitCandidate in _traits)
+            {
+                if (traitCandidate is T typedTrait)
+                    traits.Add(typedTrait);
+            }
         }
     }
 }

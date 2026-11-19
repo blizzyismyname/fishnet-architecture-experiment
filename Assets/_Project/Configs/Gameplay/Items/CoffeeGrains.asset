@@ -13,16 +13,12 @@ MonoBehaviour:
   m_Name: CoffeeGrains
   m_EditorClassIdentifier: StoreSim.Gameplay::Gameplay.Configs.ItemDefinitionConfig
   <Id>k__BackingField: CoffeeGrains
-  <DisplayName>k__BackingField: 
-  <Description>k__BackingField: "\u0415\u0441\u043B\u0438 \u043F\u0440\u043E\u0447\u0435\u043B
-    - \u0433\u0435\u0439"
-  <TraitsDescriptions>k__BackingField: []
   _traits:
-  - rid: 6447093736550695067
+  - rid: 4830538732624937112
   references:
     version: 2
     RefIds:
-    - rid: 6447093736550695067
+    - rid: 4830538732624937112
       type: {class: ShelfPlaceableTrait, ns: Gameplay.Items, asm: StoreSim.Gameplay}
       data:
         <Dimensions>k__BackingField: {x: 0, y: 0, z: 0}
