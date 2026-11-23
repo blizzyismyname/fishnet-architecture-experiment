@@ -17,6 +17,7 @@ namespace Root
             var networkObjectPool = SetupNetworking(serviceLocator);
             SetupScenes(serviceLocator);
             SetupInput(serviceLocator);
+            SetupUi(serviceLocator);
             SetupFactories(serviceLocator, networkObjectPool);
 
             SetupProjectContext(serviceLocator);
@@ -52,6 +53,12 @@ namespace Root
         {
             var inputBootstrap = new InputBootstrap();
             inputBootstrap.Boot(serviceLocator);
+        }
+
+        private static void SetupUi(IServiceLocator serviceLocator)
+        {
+            var uiBootstrap = new UiBootstrap();
+            uiBootstrap.Boot(serviceLocator);
         }
 
         private static void SetupFactories(IServiceLocator serviceLocator, NetworkObjectPool networkObjectPool)

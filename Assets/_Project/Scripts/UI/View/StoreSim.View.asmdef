@@ -3,7 +3,8 @@
     "rootNamespace": "",
     "references": [
         "Unity.TextMeshPro",
-        "UnityEngine.UI"
+        "UnityEngine.UI",
+        "GUID:1cdb81dd06efe774fa806c4cdf3de786"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

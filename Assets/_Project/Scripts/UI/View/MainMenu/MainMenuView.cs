@@ -1,11 +1,12 @@
 using System;
 using TMPro;
+using UI.View.Common;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace UI.View.MainMenu
 {
-    public sealed class MainMenuView : MonoBehaviour
+    public sealed class MainMenuView : UiWindow
     {
         [SerializeField] private TMP_InputField _ipInput;
         [SerializeField] private TMP_InputField _portInput;
@@ -18,32 +19,19 @@ namespace UI.View.MainMenu
 
         private void Awake()
         {
-            ValidateReferences();
-
             _hostButton.onClick.AddListener(HandleHostClick);
             _connectButton.onClick.AddListener(HandleConnectClick);
         }
 
-        private void OnDestroy()
+        protected override void OnDestroy()
         {
             if (_hostButton != null) _hostButton.onClick.RemoveListener(HandleHostClick);
             if (_connectButton != null) _connectButton.onClick.RemoveListener(HandleConnectClick);
+
+            base.OnDestroy();
         }
 
-        private void ValidateReferences()
-        {
-            if (_ipInput == null || _portInput == null || _hostButton == null ||
-                _connectButton == null || _statusText == null)
-            {
-                throw new InvalidOperationException($"[MainMenuView] Missing serialized references on {gameObject.name}. Check Inspector setup.");
-            }
-        }
-
-        private void HandleHostClick()
-            => OnHostRequested?.Invoke(_ipInput.text, _portInput.text);
-
-        private void HandleConnectClick()
-            => OnConnectRequested?.Invoke(_ipInput.text, _portInput.text);
+        public override bool Escapable => false;
 
         public void UpdateStatus(string message)
             => _statusText.text = message;
@@ -55,5 +43,11 @@ namespace UI.View.MainMenu
             _ipInput.interactable = isInteractable;
             _portInput.interactable = isInteractable;
         }
+
+        private void HandleHostClick()
+            => OnHostRequested?.Invoke(_ipInput.text, _portInput.text);
+
+        private void HandleConnectClick()
+            => OnConnectRequested?.Invoke(_ipInput.text, _portInput.text);
     }
 }

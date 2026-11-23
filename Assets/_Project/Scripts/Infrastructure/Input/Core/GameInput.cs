@@ -12,6 +12,7 @@ namespace Infrastructure
         public event Action OnInteractStart;
         public event Action OnInteractStop;
         public event Action OnDrop;
+        public event Action OnCancel;
 
         public Vector2 MoveInput => _inputActions.Player.Move.ReadValue<Vector2>();
         public Vector2 LookInput => _inputActions.Player.Look.ReadValue<Vector2>();
@@ -32,12 +33,14 @@ namespace Infrastructure
             Debug.Log("Enabling game input");
 
             _inputActions.Player.Enable();
+            _inputActions.UI.Enable();
         }
 
         public void Disable()
         {
             Debug.Log("Disabling game input");
 
+            // The UI map stays enabled so Escape/Cancel keeps working while a menu is open.
             _inputActions.Player.Disable();
         }
 
@@ -61,6 +64,8 @@ namespace Infrastructure
             _inputActions.Player.Interact.canceled += HandleInteractInputCanceled;
 
             _inputActions.Player.Drop.started += HandleDropInputStarted;
+
+            _inputActions.UI.Cancel.started += HandleCancelInputStarted;
         }
 
         private void UnregisterHandlers()
@@ -78,6 +83,8 @@ namespace Infrastructure
             _inputActions.Player.Interact.canceled -= HandleInteractInputCanceled;
 
             _inputActions.Player.Drop.started -= HandleDropInputStarted;
+
+            _inputActions.UI.Cancel.started -= HandleCancelInputStarted;
         }
 
         private void HandleJumpInputStarted(InputAction.CallbackContext _)
@@ -125,6 +132,11 @@ namespace Infrastructure
         private void HandleDropInputStarted(InputAction.CallbackContext _)
         {
             OnDrop?.Invoke();
+        }
+
+        private void HandleCancelInputStarted(InputAction.CallbackContext _)
+        {
+            OnCancel?.Invoke();
         }
     }
 }

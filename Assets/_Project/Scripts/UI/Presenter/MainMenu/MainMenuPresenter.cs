@@ -1,11 +1,10 @@
 using System;
 using System.Net;
-using System.Threading;
 using Cysharp.Threading.Tasks;
 using Infrastructure.Networking;
 using UI.View.MainMenu;
-using UnityEngine;
 using Utils;
+using UnityEngine;
 
 namespace UI.Presenter.MainMenu
 {
@@ -13,88 +12,73 @@ namespace UI.Presenter.MainMenu
     {
         private ILANNetworkService _networkService;
         private MainMenuView _view;
-        private CancellationToken _destroyCancellationToken;
-        private bool _isInitialized;
 
         public void Initialize(ILANNetworkService networkService, MainMenuView view)
         {
-            if (_isInitialized)
-                throw new InvalidOperationException($"[MainMenuPresenter] {gameObject.name} is already initialized.");
-
-            _networkService = networkService ?? throw new ArgumentNullException(nameof(networkService));
-            _view = view ?? throw new ArgumentNullException(nameof(view));
-            _destroyCancellationToken = destroyCancellationToken;
+            _networkService = networkService;
+            _view = view;
 
             _view.OnHostRequested += HandleHostRequested;
             _view.OnConnectRequested += HandleConnectRequested;
-
-            _isInitialized = true;
         }
 
         private void OnDestroy()
         {
-            if (!_isInitialized || _view == null) return;
+            if (_view == null) return;
 
             _view.OnHostRequested -= HandleHostRequested;
             _view.OnConnectRequested -= HandleConnectRequested;
         }
 
-        private void HandleHostRequested(string ip, string port)
+        private void HandleHostRequested(string _, string port)
             => ExecuteHostAsync(port).Forget();
 
         private void HandleConnectRequested(string ip, string port)
             => ExecuteConnectAsync(ip, port).Forget();
 
-        private async UniTask ExecuteHostAsync(string portString)
+        private async UniTask ExecuteHostAsync(string portText)
         {
-            _view.SetInteractable(false);
-            _view.UpdateStatus("Setting up host...");
+            SetBusy("Setting up host...");
 
-            if (!ushort.TryParse(portString, out var port))
+            if (!ushort.TryParse(portText, out var port))
             {
-                _view.UpdateStatus("Error: Invalid port format");
-                _view.SetInteractable(true);
+                Fail("Invalid port format");
                 return;
             }
 
             _networkService.SetPort(port);
             _view.UpdateStatus("Initializing host...");
 
-            var result = await _networkService.StartHostAsync();
-            HandleResult(result, "Host started");
+            HandleResult(await _networkService.StartHostAsync(), "Host started");
         }
 
-        private async UniTask ExecuteConnectAsync(string ipString, string portString)
+        private async UniTask ExecuteConnectAsync(string ipText, string portText)
         {
-            _view.SetInteractable(false);
-            _view.UpdateStatus("Configuring connection...");
+            SetBusy("Configuring connection...");
 
-            if (!IPAddress.TryParse(ipString, out var ipAddress))
+            if (!IPAddress.TryParse(ipText, out var ipAddress))
             {
-                _view.UpdateStatus("Error: Invalid IP format");
-                _view.SetInteractable(true);
+                Fail("Invalid IP format");
                 return;
             }
 
-            if (!ushort.TryParse(portString, out var port))
+            if (!ushort.TryParse(portText, out var port))
             {
-                _view.UpdateStatus("Error: Invalid port format");
-                _view.SetInteractable(true);
+                Fail("Invalid port format");
                 return;
             }
 
             var addressResult = _networkService.SetAddress(ipAddress);
             if (addressResult.IsError)
             {
-                _view.UpdateStatus($"Error: {addressResult.Message}");
-                _view.SetInteractable(true);
+                Fail(addressResult.Message);
                 return;
             }
 
             _networkService.SetPort(port);
             _view.UpdateStatus("Connecting to server...");
 
-            var connectResult = await _networkService.StartLANClientAsync(_destroyCancellationToken);
+            var connectResult = await _networkService.StartLANClientAsync(destroyCancellationToken);
             HandleResult(connectResult, "Connected successfully");
         }
 
@@ -102,12 +86,19 @@ namespace UI.Presenter.MainMenu
         {
             if (this == null) return;
 
-            if (result.IsSuccess) _view.UpdateStatus(successMessage);
+            if (result.IsSuccess)
+                _view.UpdateStatus(successMessage);
             else
-            {
-                _view.UpdateStatus($"Error: {result.Message}");
-                _view.SetInteractable(true);
-            }
+                Fail(result.Message);
         }
+
+        private void SetBusy(string status)
+        {
+            _view.SetInteractable(false);
+            _view.UpdateStatus(status);
+        }
+
+        private void Fail(string message)
+            => _view.UpdateStatus($"Error: {message}");
     }
 }
