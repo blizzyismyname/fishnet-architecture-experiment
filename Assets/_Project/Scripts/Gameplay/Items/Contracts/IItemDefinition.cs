@@ -6,6 +6,6 @@ namespace Gameplay.Items
     {
         string Id { get; }
         bool TryGetTrait<T>(out T trait) where T : class, IItemTrait;
-        void GetTraits<T>(List<T> traits) where T : class, IItemTrait;
+        IReadOnlyList<T> GetTraits<T>() where T : class, IItemTrait;
     }
 }

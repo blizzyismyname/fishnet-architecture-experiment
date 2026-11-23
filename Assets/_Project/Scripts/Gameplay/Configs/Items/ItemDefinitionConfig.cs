@@ -7,14 +7,16 @@ namespace Gameplay.Configs
     [CreateAssetMenu(fileName = "NewItemDefinition", menuName = "Configs/Items/Item Definition")]
     public class ItemDefinitionConfig : ScriptableObject, IItemDefinition
     {
-        [field: SerializeField] public string Id { get; private set; }
-        
-        [SerializeReference] public List<IItemTrait> _traits;
+        [SerializeField] private string _id = string.Empty;
+
+        [SerializeReference] private List<IItemTrait> _traits = new();
+
+        public string Id => _id;
 
         public bool TryGetTrait<T>(out T trait) where T : class, IItemTrait
         {
             trait = default(T);
-            
+
             if (_traits == null) return false;
 
             foreach (var traitCandidate in _traits)
@@ -29,15 +31,26 @@ namespace Gameplay.Configs
             return false;
         }
 
-        public void GetTraits<T>(List<T> traits) where T : class, IItemTrait
+        public IReadOnlyList<T> GetTraits<T>() where T : class, IItemTrait
         {
-            if (_traits == null) return;
+            var traits = new List<T>();
+
+            if (_traits == null) return traits;
 
             foreach (var traitCandidate in _traits)
             {
                 if (traitCandidate is T typedTrait)
                     traits.Add(typedTrait);
             }
+
+            return traits;
         }
+
+#if UNITY_EDITOR
+        private void OnValidate()
+        {
+            _id = _id?.Trim();
+        }
+#endif
     }
 }

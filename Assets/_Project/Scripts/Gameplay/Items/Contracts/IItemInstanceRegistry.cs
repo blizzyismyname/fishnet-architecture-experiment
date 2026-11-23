@@ -2,8 +2,8 @@ namespace Gameplay.Items
 {
     public interface IItemInstanceRegistry
     {
-        bool TryGet(uint id, out IItemInstance item);
+        bool TryGet(ulong id, out IItemInstance item);
         bool TryRegister(IItemInstance item);
-        bool TryUnregister(uint id);
+        bool TryUnregister(ulong id);
     }
 }

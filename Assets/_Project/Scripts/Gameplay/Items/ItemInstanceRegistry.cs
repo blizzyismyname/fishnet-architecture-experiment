@@ -4,19 +4,21 @@ namespace Gameplay.Items
 {
     public class ItemInstanceRegistry : IItemInstanceRegistry
     {
-        private readonly Dictionary<uint, IItemInstance> _items = new();
+        private readonly Dictionary<ulong, IItemInstance> _items = new();
 
-        public bool TryGet(uint id, out IItemInstance item)
+        public bool TryGet(ulong id, out IItemInstance item)
         {
             return _items.TryGetValue(id, out item);
         }
 
         public bool TryRegister(IItemInstance item)
         {
+            if (item == null) return false;
+
             return _items.TryAdd(item.Id, item);
         }
 
-        public bool TryUnregister(uint id)
+        public bool TryUnregister(ulong id)
         {
             return _items.Remove(id);
         }
