@@ -11,11 +11,10 @@ namespace UI.View.Common
         [SerializeField] private string _id;
 
         private IUiScope _scope;
-        private string _resolvedId;
 
         public bool RequiresCursor => _requiresCursor;
         public virtual bool Escapable => _escapable;
-        public string Id => _resolvedId ??= string.IsNullOrWhiteSpace(_id) ? gameObject.name : _id;
+        public string Id => _id;
 
         protected IUiScope Scope => _scope;
 

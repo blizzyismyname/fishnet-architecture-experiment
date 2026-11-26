@@ -137,7 +137,6 @@ namespace Infrastructure.UI
         {
             GetOwner(scope, window);
 
-            // Remove first so a re-entrant HideUi() from window.Hide() returns early.
             if (!_open.Remove(window))
                 return;
 
