@@ -1,12 +1,10 @@
 {
-    "name": "StoreSim.Gameplay",
+    "name": "FishNetArchitecture.View",
     "rootNamespace": "",
     "references": [
-        "GUID:117425fd5cd42cb4fbda461919d1e0b4",
-        "GUID:7c88a4a7926ee5145ad2dfa06f454c67",
-        "GUID:9b261077c7a2ac34886513ec1345f8e0",
-        "GUID:1cdb81dd06efe774fa806c4cdf3de786",
-        "GUID:e0c436cffc5e0ae40a1068efdf432082"
+        "Unity.TextMeshPro",
+        "UnityEngine.UI",
+        "GUID:1cdb81dd06efe774fa806c4cdf3de786"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

@@ -295,7 +295,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a294c82bc2dacd74ca96fe8522ec2dbc, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: StoreSim.Gameplay::Gameplay.Systems.ClientJoinHandler
+  m_EditorClassIdentifier: FishNetArchitecture.Gameplay::Gameplay.Systems.ClientJoinHandler
   _playerPrefab: {fileID: 4616439687975551538, guid: bd4dd5e613393004a92a280c7e5a9657, type: 3}
 --- !u!4 &612193246
 Transform:
@@ -677,7 +677,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fbb6cd5ec94c2f841b1dcdaac1f66cc4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: StoreSim.Root::Root.PlayerMovementEntrypoint
+  m_EditorClassIdentifier: FishNetArchitecture.Root::Root.PlayerMovementEntrypoint
   _clientJoinHandler: {fileID: 612193245}
 --- !u!4 &1343757861
 Transform:

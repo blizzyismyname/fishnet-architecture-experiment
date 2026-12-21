@@ -127,7 +127,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2c294fbff98b4f3f8be3520f1bc3dbe7, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: StoreSim.Gameplay::Gameplay.CombinedInteractable
+  m_EditorClassIdentifier: FishNetArchitecture.Gameplay::Gameplay.CombinedInteractable
   _componentIndexCache: 255
   _addedNetworkObject: {fileID: -8061629517382276580}
   _networkObjectCache: {fileID: 0}

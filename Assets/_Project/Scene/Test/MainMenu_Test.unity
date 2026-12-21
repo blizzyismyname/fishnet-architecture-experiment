@@ -1538,7 +1538,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0dd58c8f97e655d4a9e1f88b45931974, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: StoreSim.View::UI.View.MainMenu.MainMenuView
+  m_EditorClassIdentifier: FishNetArchitecture.View::UI.View.MainMenu.MainMenuView
   _ipInput: {fileID: 1493296008}
   _portInput: {fileID: 1420271809}
   _hostButton: {fileID: 151486831}
@@ -1629,7 +1629,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bf0e645c97c6a1f43adad61789558652, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: StoreSim.Presenter::UI.Presenter.MainMenu.MainMenuPresenter
+  m_EditorClassIdentifier: FishNetArchitecture.Presenter::UI.Presenter.MainMenu.MainMenuPresenter
 --- !u!1 &1420271807
 GameObject:
   m_ObjectHideFlags: 0
@@ -2612,7 +2612,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a44289c70f2b477591aaa8e55b96912c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: StoreSim.Gameplay::Gameplay.Systems.HostStartHandler
+  m_EditorClassIdentifier: FishNetArchitecture.Gameplay::Gameplay.Systems.HostStartHandler
   _scene: {fileID: 102900000, guid: 5b2c72c4a8233de43a886631548bc8a4, type: 3}
   _sceneName: PlayerMovement_Test
 --- !u!4 &1956128056
@@ -3039,7 +3039,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 769dd0a4ff49ae647bc815cfcea00c47, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: StoreSim.Root::Root.MainMenuSceneEntrypoint
+  m_EditorClassIdentifier: FishNetArchitecture.Root::Root.MainMenuSceneEntrypoint
   _view: {fileID: 1337027583}
   _presenter: {fileID: 1352312218}
   _hostStartHandler: {fileID: 1956128055}

@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4a784fcf9f3041809a769014dadf7a32, type: 3}
   m_Name: PlayerConfig
-  m_EditorClassIdentifier: StoreSim.Gameplay::Gameplay.Configs.PlayerConfig
+  m_EditorClassIdentifier: FishNetArchitecture.Gameplay::Gameplay.Configs.PlayerConfig
   <WalkVelocity>k__BackingField: 3
   <WalkAccelerationTime>k__BackingField: 0.05
   <WalkAccelerationMode>k__BackingField: 1

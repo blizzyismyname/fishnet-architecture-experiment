@@ -1,10 +1,7 @@
 {
-    "name": "StoreSim.Core",
+    "name": "FishNetArchitecture.Utils",
     "rootNamespace": "",
-    "references": [
-        "GUID:1cdb81dd06efe774fa806c4cdf3de786",
-        "GUID:117425fd5cd42cb4fbda461919d1e0b4"
-    ],
+    "references": [],
     "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,

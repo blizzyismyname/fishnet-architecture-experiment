@@ -127,7 +127,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f3e817aec21ac5140a584288002c658d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: StoreSim.Gameplay::Gameplay.DelayedInteractable
+  m_EditorClassIdentifier: FishNetArchitecture.Gameplay::Gameplay.DelayedInteractable
   _componentIndexCache: 255
   _addedNetworkObject: {fileID: -8061629517382276580}
   _networkObjectCache: {fileID: 0}

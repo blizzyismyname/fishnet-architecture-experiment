@@ -215,5 +215,5 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a94bf4d78cf44d059754e9571bcfb507, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: StoreSim.Infrastructure::Infrastructure.Networking.Pooling.NetworkObjectPool
+  m_EditorClassIdentifier: FishNetArchitecture.Infrastructure::Infrastructure.Networking.Pooling.NetworkObjectPool
   _root: {fileID: 8081366241141702603}

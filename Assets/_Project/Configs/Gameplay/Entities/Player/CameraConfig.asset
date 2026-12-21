@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a5889b6c9ca12954598c1917a69ebe09, type: 3}
   m_Name: CameraConfig
-  m_EditorClassIdentifier: StoreSim.Gameplay::Gameplay.Configs.CameraConfig
+  m_EditorClassIdentifier: FishNetArchitecture.Gameplay::Gameplay.Configs.CameraConfig
   <SensitivityX>k__BackingField: 0.2
   <SensitivityY>k__BackingField: 0.2
   <MinPitch>k__BackingField: -90

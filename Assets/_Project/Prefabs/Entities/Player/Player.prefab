@@ -277,7 +277,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f29ecba8e3b549649bb31cf068572578, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: StoreSim.Gameplay::Gameplay.Entities.Player.Player
+  m_EditorClassIdentifier: FishNetArchitecture.Gameplay::Gameplay.Entities.Player.Player
   _componentIndexCache: 0
   _addedNetworkObject: {fileID: 1989722648672251411}
   _networkObjectCache: {fileID: 1989722648672251411}
@@ -292,7 +292,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fa7de807b48b4e59ba219211f94b034e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: StoreSim.Gameplay::Gameplay.Entities.Player.ViewAngles
+  m_EditorClassIdentifier: FishNetArchitecture.Gameplay::Gameplay.Entities.Player.ViewAngles
 --- !u!114 &1989722648672251411
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -363,7 +363,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 75c2d11ea90d499fa4a55f47ba066094, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: StoreSim.Gameplay::Gameplay.Entities.Player.CameraController
+  m_EditorClassIdentifier: FishNetArchitecture.Gameplay::Gameplay.Entities.Player.CameraController
   _componentIndexCache: 1
   _addedNetworkObject: {fileID: 1989722648672251411}
   _networkObjectCache: {fileID: 1989722648672251411}
@@ -379,7 +379,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: de792943deef8904f8141c0394870e48, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: StoreSim.Gameplay::Gameplay.Entities.Player.Interactor
+  m_EditorClassIdentifier: FishNetArchitecture.Gameplay::Gameplay.Entities.Player.Interactor
   _componentIndexCache: 255
   _addedNetworkObject: {fileID: 1989722648672251411}
   _networkObjectCache: {fileID: 0}
@@ -392,10 +392,10 @@ MonoBehaviour:
     version: 2
     RefIds:
     - rid: 4830538659477585971
-      type: {class: InstantInteractableProcessor, ns: Gameplay.Entities.Player, asm: StoreSim.Gameplay}
+      type: {class: InstantInteractableProcessor, ns: Gameplay.Entities.Player, asm: FishNetArchitecture.Gameplay}
       data: 
     - rid: 4830538659477585972
-      type: {class: DelayedInteractableProcessor, ns: Gameplay.Entities.Player, asm: StoreSim.Gameplay}
+      type: {class: DelayedInteractableProcessor, ns: Gameplay.Entities.Player, asm: FishNetArchitecture.Gameplay}
       data: 
 --- !u!143 &3765547314931973181
 CharacterController:
